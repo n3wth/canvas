@@ -88,7 +88,7 @@ ${source}
  * JSON string so a fence cannot break out of the harness script.
  */
 function markdownHarness(source: string): string {
-  const payload = JSON.stringify(source);
+  const payload = JSON.stringify(source).replace(/</g, '\\u003c');
   return `<!doctype html>
 <html lang="en">
   <head>
